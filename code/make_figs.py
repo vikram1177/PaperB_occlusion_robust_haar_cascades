@@ -6,7 +6,7 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.edgecolor':
 blue = LinearSegmentedColormap.from_list('b', ['#f4f8fe','#cce3fd','#84b9f3','#338ced','#2370cd','#1757ac','#0e3d7e'])
 import os; D=os.environ.get('PB_RESULTS','results')+'/'; os.makedirs('figures',exist_ok=True)
 # Fig 1: mean estimated occluder masks
-_m=pd.read_csv(D+'pb1_mean_masks.csv'); M=np.stack([_m[_m.occlusion==n].pivot(index='row',columns='col',values='share_hidden').values for n in [f'{t}_{l}' for t in ['eyeband','mask','random'] for l in [10,25,50]]]); names=['eyeband','mask','random']; lv=[10,25,50]
+_m=pd.read_csv(D+'pb1_mean_masks.csv'); M=np.stack([_m[_m.occlusion==n].sort_values('row').filter(regex=r'^c[0-9]+$').values for n in [f'{t}_{l}' for t in ['eyeband','mask','random'] for l in [10,25,50]]]); names=['eyeband','mask','random']; lv=[10,25,50]
 fig,ax=plt.subplots(3,3,figsize=(4.6,4.9))
 for i,t in enumerate(names):
     for j,l in enumerate(lv):
@@ -16,7 +16,7 @@ for i,t in enumerate(names):
 cb=fig.colorbar(im,ax=ax,shrink=0.7,pad=0.03); cb.set_label('share of images in which the pixel is hidden'); cb.outline.set_visible(False)
 fig.savefig('figures/Fig1.pdf',bbox_inches='tight'); fig.savefig('figures/Fig1.eps',bbox_inches='tight'); fig.savefig('figures/Fig1.png',dpi=200,bbox_inches='tight')
 # Fig 2: retention heat maps
-_h=pd.read_csv(D+'pb1_heatmaps.csv'); H={k:_h[_h.heatmap==k].pivot(index='row',columns='col',values='retention').values for k in _h.heatmap.unique()}; keys=['retention_all','ret_eyeband','ret_mask','ret_random']
+_h=pd.read_csv(D+'pb1_heatmaps.csv'); H={k:g.sort_values('row').filter(regex=r'^c[0-9]+$').values for k,g in _h.groupby('heatmap')}; keys=['retention_all','ret_eyeband','ret_mask','ret_random']
 tit=['All occlusions','Eye band','Mask','Random block']
 fig,ax=plt.subplots(1,4,figsize=(7.0,2.2))
 for a,k,t in zip(ax,keys,tit):
