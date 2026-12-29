@@ -1,5 +1,5 @@
 import pandas as pd, numpy as np
-D='data/'; out=[]
+import os; D=os.environ.get('PB_RESULTS','results')+'/'; out=[]
 f=lambda x,d=3: f'{x:.{d}f}'
 pc=lambda x: f'{100*x:.1f}'
 # Table 1: by feature type
