@@ -1,0 +1,4 @@
+size,n_features,n_used,J_pure_median,J_occ_median,overlap_median,good_pure_share,good_occ_share,retention_all_median,ret_eyeband_median,ret_mask_median,ret_random_median
+small,21320,12600,0.2342,0.1386,0.8897,0.0,0.0,0.6105,0.5851,0.8463,0.5953
+medium,21460,12308,0.2314,0.1358,0.8777,0.0,0.0,0.5984,0.567,0.8425,0.5418
+large,21180,13199,0.2548,0.151,0.8435,0.0,0.0,0.6017,0.5171,0.8345,0.5142
